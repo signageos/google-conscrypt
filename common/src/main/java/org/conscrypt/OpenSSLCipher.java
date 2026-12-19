@@ -105,6 +105,9 @@ public abstract class OpenSSLCipher extends CipherSpi {
 
     @Override
     protected int engineGetOutputSize(int inputLen) {
+        if (inputLen < 0) {
+            throw new IllegalArgumentException("Input size must be equal to or greater than zero");
+        }
         return Math.max(getOutputSizeForUpdate(inputLen), getOutputSizeForFinal(inputLen));
     }
 
