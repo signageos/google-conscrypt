@@ -288,12 +288,16 @@ public final class Conscrypt {
         ((ServerSessionContext) serverContext).setPersistentCache(cache);
     }
 
+    private static Object unwrap(Object o) {
+        return (o instanceof ConscryptWrapper) ? ((ConscryptWrapper) o).getConscryptDelegate() : o;
+    }
+
     /**
      * Indicates whether the given {@link SSLSocketFactory} was created by this distribution of
      * Conscrypt.
      */
     public static boolean isConscrypt(SSLSocketFactory factory) {
-        return factory instanceof OpenSSLSocketFactoryImpl;
+        return unwrap(factory) instanceof OpenSSLSocketFactoryImpl;
     }
 
     private static OpenSSLSocketFactoryImpl toConscrypt(SSLSocketFactory factory) {
@@ -301,7 +305,7 @@ public final class Conscrypt {
             throw new IllegalArgumentException("Not a conscrypt socket factory: "
                                                + factory.getClass().getName());
         }
-        return (OpenSSLSocketFactoryImpl) factory;
+        return (OpenSSLSocketFactoryImpl) unwrap(factory);
     }
 
     /**
@@ -349,7 +353,7 @@ public final class Conscrypt {
      * Indicates whether the given {@link SSLSocket} was created by this distribution of Conscrypt.
      */
     public static boolean isConscrypt(SSLSocket socket) {
-        return socket instanceof AbstractConscryptSocket;
+        return unwrap(socket) instanceof AbstractConscryptSocket;
     }
 
     private static AbstractConscryptSocket toConscrypt(SSLSocket socket) {
@@ -357,7 +361,7 @@ public final class Conscrypt {
             throw new IllegalArgumentException("Not a conscrypt socket: "
                                                + socket.getClass().getName());
         }
-        return (AbstractConscryptSocket) socket;
+        return (AbstractConscryptSocket) unwrap(socket);
     }
 
     /**

@@ -44,13 +44,18 @@ import javax.net.ssl.SSLSession;
  */
 @Internal
 public class KitKatPlatformOpenSSLSocketImplAdapter
-        extends com.android.org.conscrypt.OpenSSLSocketImpl {
+        extends com.android.org.conscrypt.OpenSSLSocketImpl implements ConscryptWrapper {
     private final AbstractConscryptSocket delegate;
 
     public KitKatPlatformOpenSSLSocketImplAdapter(AbstractConscryptSocket delegate)
             throws IOException {
         super(null);
         this.delegate = delegate;
+    }
+
+    @Override
+    public Object getConscryptDelegate() {
+        return delegate;
     }
 
     // Socket methods.

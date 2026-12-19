@@ -24,11 +24,17 @@ import java.net.UnknownHostException;
 import javax.net.ssl.SSLSocketFactory;
 
 @Internal
-public abstract class BaseOpenSSLSocketAdapterFactory extends SSLSocketFactory {
+public abstract class BaseOpenSSLSocketAdapterFactory extends SSLSocketFactory
+        implements ConscryptWrapper {
     private final OpenSSLSocketFactoryImpl delegate;
 
     protected BaseOpenSSLSocketAdapterFactory(OpenSSLSocketFactoryImpl delegate) {
         this.delegate = delegate;
+    }
+
+    @Override
+    public Object getConscryptDelegate() {
+        return delegate;
     }
 
     @Override
