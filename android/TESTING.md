@@ -18,6 +18,8 @@ source dev.env
 ./gradlew :conscrypt-android:connectedDebugAndroidTest
 ```
 
+On Windows, see [WINDOWS.md](WINDOWS.md) for the setup.
+
 This runs `org.conscrypt.ConscryptAndroidSuite` on every attached device at once (set
 `ANDROID_SERIAL` to pick one) and writes one report per device to
 `android/build/outputs/androidTest-results/connected/debug/`. A 2013-era KitKat phone takes
