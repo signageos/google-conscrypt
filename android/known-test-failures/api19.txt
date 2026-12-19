@@ -1,0 +1,6 @@
+# Instrumented tests (:conscrypt-android:connectedDebugAndroidTest) known to fail on
+# API 19, each under a comment saying why. See ../TESTING.md.
+# Compare a run against this list with scripts/compare_android_test_results.py.
+#
+# Baseline: Samsung GT-I9195, Android 4.4.2, armeabi-v7a, 2026-12-19.
+# 1346 tests: 0 failed, 88 skipped.

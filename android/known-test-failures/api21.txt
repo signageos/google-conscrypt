@@ -1,0 +1,6 @@
+# Instrumented tests (:conscrypt-android:connectedDebugAndroidTest) known to fail on
+# API 21, each under a comment saying why. See ../TESTING.md.
+# Compare a run against this list with scripts/compare_android_test_results.py.
+#
+# Baseline: emulator, system-images;android-21;default;arm64-v8a (Android 5.0.2), 2026-12-19.
+# 1346 tests: 0 failed, 79 skipped.

@@ -1,0 +1,10 @@
+# Instrumented tests (:conscrypt-android:connectedDebugAndroidTest) known to fail on
+# API 24, each under a comment saying why. See ../TESTING.md.
+# Compare a run against this list with scripts/compare_android_test_results.py.
+#
+# Baseline: emulator, system-images;android-24;default;arm64-v8a (Android 7.0), 2026-12-19.
+# 1411 tests: 1 failed (listed below), 25 skipped.
+
+# Upstream: Android 7.0's KeyFactory fails over to Bouncy Castle, which accepts the explicit EC
+# parameters that Conscrypt rejects.
+org.conscrypt.java.security.cert.X509CertificateTest#testExplicitEcParams
