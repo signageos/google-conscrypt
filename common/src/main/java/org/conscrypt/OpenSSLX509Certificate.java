@@ -472,11 +472,15 @@ public final class OpenSSLX509Certificate extends X509Certificate {
         /* Try generating the key using other Java providers. */
         String oid = NativeCrypto.get_X509_pubkey_oid(mContext, this);
         byte[] encoded = NativeCrypto.i2d_X509_PUBKEY(mContext, this);
-        try {
-            KeyFactory kf = KeyFactory.getInstance(oid);
-            return kf.generatePublic(new X509EncodedKeySpec(encoded));
-        } catch (NoSuchAlgorithmException | InvalidKeySpecException ignored) {
-            // Ignored
+        PublicKey key = generatePublicKey(oid, encoded);
+        if (key == null) {
+            String name = OidData.oidToAlgorithmName(oid);
+            if (name != null) {
+                key = generatePublicKey(name, encoded);
+            }
+        }
+        if (key != null) {
+            return key;
         }
 
         /*
@@ -484,6 +488,15 @@ public final class OpenSSLX509Certificate extends X509Certificate {
          * X.509-encoded key.
          */
         return new X509PublicKey(oid, encoded);
+    }
+
+    private static PublicKey generatePublicKey(String algorithm, byte[] encoded) {
+        try {
+            KeyFactory kf = KeyFactory.getInstance(algorithm);
+            return kf.generatePublic(new X509EncodedKeySpec(encoded));
+        } catch (NoSuchAlgorithmException | InvalidKeySpecException ignored) {
+            return null;
+        }
     }
 
     @Override

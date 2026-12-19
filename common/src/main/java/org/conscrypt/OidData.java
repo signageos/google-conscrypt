@@ -28,10 +28,6 @@ final class OidData {
     private static final Map<String, String> OID_TO_NAME_MAP = new HashMap<>();
 
     static {
-        // NOTE: For the time being, we only have X509 signature algorithms here, since we only need
-        // them for determining the name of signature algorithms in certs and CRLs.  We can add more
-        // in the future if we need them.
-
         // Signatures
 
         // RFC 3279
@@ -63,6 +59,11 @@ final class OidData {
         OID_TO_NAME_MAP.put("2.16.840.1.101.3.4.3.17", "ML-DSA-44");
         OID_TO_NAME_MAP.put("2.16.840.1.101.3.4.3.18", "ML-DSA-65");
         OID_TO_NAME_MAP.put("2.16.840.1.101.3.4.3.19", "ML-DSA-87");
+
+        // Public keys
+
+        // PKCS #3
+        OID_TO_NAME_MAP.put("1.2.840.113549.1.3.1", "DH");
     }
 
     public static String oidToAlgorithmName(String oid) {
