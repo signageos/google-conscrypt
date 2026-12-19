@@ -241,17 +241,29 @@ public final class TestUtils {
     }
 
     public static InetAddress getLoopbackAddress() {
+        InetAddress loopback = null;
         try {
             Method method = InetAddress.class.getMethod("getLoopbackAddress");
-            return (InetAddress) method.invoke(null);
+            loopback = (InetAddress) method.invoke(null);
         } catch (Exception ignore) {
             // Ignored.
         }
-        try {
-            return InetAddress.getLocalHost();
-        } catch (UnknownHostException e) {
-            throw new RuntimeException(e);
+        if (loopback == null) {
+            try {
+                return InetAddress.getLocalHost();
+            } catch (UnknownHostException e) {
+                throw new RuntimeException(e);
+            }
         }
+        try {
+            InetAddress[] resolved = InetAddress.getAllByName(loopback.getHostName());
+            if (resolved.length > 0 && !Arrays.asList(resolved).contains(loopback)) {
+                return resolved[0];
+            }
+        } catch (UnknownHostException ignore) {
+            // Ignored.
+        }
+        return loopback;
     }
 
     public static Provider getConscryptProvider(boolean isTlsV1Deprecated, boolean isTlsV1Enabled) {
