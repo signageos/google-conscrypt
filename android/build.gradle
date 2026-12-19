@@ -12,9 +12,9 @@ ext {
     androidSdkInstalled = file("$androidHome").exists()
     androidVersionCode = 1
     androidVersionName = "$version"
-    androidMinSdkVersion = 21
+    androidMinSdkVersion = 19
     androidTargetSdkVersion = 26
-    androidNdkVersion = '27.3.13750724'
+    androidNdkVersion = '25.2.9519653'
     androidCmakeVersion = '3.22.1'
 }
 
@@ -125,6 +125,63 @@ configurations {
     publicApiDocs
 }
 
+def minNativeLibPageAlignment = 16384
+def nativeLibAlignmentProblems = { File so ->
+    def buf = java.nio.ByteBuffer.wrap(so.bytes)
+    if (buf.getInt(0) != 0x7f454c46) { // "\x7fELF"
+        return ["not an ELF file"]
+    }
+    boolean is64 = buf.get(4) == 2
+    buf.order(buf.get(5) == 1 ? java.nio.ByteOrder.LITTLE_ENDIAN : java.nio.ByteOrder.BIG_ENDIAN)
+    long phoff = is64 ? buf.getLong(0x20) : (buf.getInt(0x1c) & 0xffffffffL)
+    int phentsize = buf.getShort(is64 ? 0x36 : 0x2a) & 0xffff
+    int phnum = buf.getShort(is64 ? 0x38 : 0x2c) & 0xffff
+    def problems = []
+    for (int i = 0; i < phnum; i++) {
+        int ph = (int) (phoff + i * phentsize)
+        if (buf.getInt(ph) != 1) { // PT_LOAD
+            continue
+        }
+        long align = is64 ? buf.getLong(ph + 0x30) : (buf.getInt(ph + 0x1c) & 0xffffffffL)
+        if (align < minNativeLibPageAlignment) {
+            problems << "PT_LOAD #$i aligned to $align bytes"
+        }
+    }
+    return problems
+}
+
+android.libraryVariants.configureEach { variant ->
+    def bundleTask = variant.packageLibraryProvider
+    def verifyTask = tasks.register("verify${variant.name.capitalize()}NativeLibPageAlignment") {
+        description = "Checks that native libraries in the ${variant.name} AAR are 16 KB page aligned."
+        group = 'verification'
+        inputs.files(bundleTask)
+        doLast {
+            def checked = 0
+            def failures = []
+            inputs.files.each { aar ->
+                project.zipTree(aar).matching { include 'jni/**/*.so' }.visit { details ->
+                    if (details.directory) return
+                    checked++
+                    nativeLibAlignmentProblems(details.file).each {
+                        failures << "${details.relativePath}: $it"
+                    }
+                }
+            }
+            if (checked == 0) {
+                throw new GradleException("No native libraries found in ${inputs.files.files}")
+            }
+            if (!failures.isEmpty()) {
+                throw new GradleException("Native libraries are not ${minNativeLibPageAlignment}-byte " +
+                        "page aligned:\n  " + failures.join("\n  "))
+            }
+            logger.lifecycle("Verified ${checked} native libraries are 16 KB page aligned.")
+        }
+    }
+    bundleTask.configure { finalizedBy verifyTask }
+    tasks.named('check') { dependsOn verifyTask }
+}
+
 preBuild {
     dependsOn generateProperties
 }
@@ -136,6 +193,7 @@ dependencies {
     androidTestImplementation libs.bouncycastle.provider
     androidTestImplementation libs.mockito.android
     androidTestImplementation libs.truth
+    androidTestImplementation 'androidx.multidex:multidex:2.0.1'
     androidTestImplementation('androidx.test.espresso:espresso-core:3.1.1', {
         exclude module: 'support-annotations'
         exclude module: 'support-v4'
