@@ -19,6 +19,7 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assume.assumeFalse;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -321,6 +322,7 @@ public final class NativeSslTest {
     @Test
     public void staticInitializer_doesNotFailWhenNamedGroupsPropertyContainsOnlyUnrecognizedGroups()
             throws Exception {
+        assumeFalse(TestUtils.isAndroid() && !TestUtils.isAndroidSdkGreater(20));
         String savedProperty = System.getProperty("jdk.tls.namedGroups");
         try {
             System.setProperty("jdk.tls.namedGroups", "UnknownGroup1,UnknownGroup2");

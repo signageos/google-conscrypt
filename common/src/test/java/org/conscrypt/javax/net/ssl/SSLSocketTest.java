@@ -99,7 +99,7 @@ public class SSLSocketTest {
     private final ExecutorService executor =
             Executors.newCachedThreadPool(t -> new Thread(threadGroup, t));
 
-    private static final TestSSLContext testSslContext = TestSSLContext.create();
+    private static TestSSLContext testSslContext;
 
     String getCurveName(SSLSocket socket) throws Exception {
         Method getGroupNameMethod;
@@ -145,6 +145,11 @@ public class SSLSocketTest {
     @Before
     public void setUp() throws Exception {
         tlsNamedGroupsProperty = System.getProperty("jdk.tls.namedGroups");
+        synchronized (SSLSocketTest.class) {
+            if (testSslContext == null) {
+                testSslContext = TestSSLContext.create();
+            }
+        }
     }
 
     @After
@@ -180,6 +185,7 @@ public class SSLSocketTest {
 
     @Test
     public void test_SSLSocket_getSupportedCipherSuites_connect() throws Exception {
+        TestUtils.assumeSHA2WithDSAAvailable();
         // note the rare usage of non-RSA keys
         TestKeyStore testKeyStore = new TestKeyStore.Builder()
                                             .keyAlgorithms("RSA", "DSA", "EC", "EC_RSA")

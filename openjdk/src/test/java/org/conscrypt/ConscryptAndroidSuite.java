@@ -82,6 +82,8 @@ import org.junit.runners.Suite;
 import java.security.Provider;
 import java.security.Security;
 
+import javax.net.ssl.SSLContext;
+
 import tests.util.ServiceTester;
 
 @RunWith(Suite.class)
@@ -203,6 +205,7 @@ public class ConscryptAndroidSuite {
     public static void setupStatic() throws Exception {
         Provider conscryptProvider = getConscryptProvider();
         Security.insertProviderAt(conscryptProvider, 1);
+        SSLContext.setDefault(SSLContext.getInstance("Default", conscryptProvider));
         ServiceTester.setProviders(new Provider[] {conscryptProvider});
     }
 }

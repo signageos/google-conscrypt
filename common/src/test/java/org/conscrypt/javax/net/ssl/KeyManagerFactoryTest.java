@@ -70,6 +70,7 @@ public class KeyManagerFactoryTest {
 
     @Before
     public void setUp() throws Exception {
+        TestUtils.assumeSHA2WithDSAAvailable();
         // note the rare usage of DSA keys here in addition to RSA
         String[] keyAlgorithms = StandardNames.IS_RI
                 ? new String[] {"RSA", "DSA", "EC", "EC_RSA"}

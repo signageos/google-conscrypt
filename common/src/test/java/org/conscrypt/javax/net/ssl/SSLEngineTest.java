@@ -78,6 +78,7 @@ public class SSLEngineTest {
 
     @Test
     public void test_SSLEngine_getSupportedCipherSuites_connect() throws Exception {
+        TestUtils.assumeSHA2WithDSAAvailable();
         // note the rare usage of non-RSA keys
         TestKeyStore testKeyStore = new TestKeyStore.Builder()
                                             .keyAlgorithms("RSA", "DSA", "EC", "EC_RSA")
