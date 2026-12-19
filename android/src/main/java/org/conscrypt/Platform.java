@@ -770,6 +770,10 @@ final public class Platform {
         return Build.VERSION.SDK_INT > 23;
     }
 
+    static boolean signatureForwardsSetParameter() {
+        return Build.VERSION.SDK_INT >= 21;
+    }
+
     static SSLException wrapInvalidEchDataException(SSLException e) {
         return e;
     }

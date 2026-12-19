@@ -519,6 +519,10 @@ final public class Platform {
         return true;
     }
 
+    static boolean signatureForwardsSetParameter() {
+        return true;
+    }
+
     static SSLException wrapInvalidEchDataException(SSLException e) {
         return new android.net.ssl.InvalidEchDataException(e.getMessage());
     }

@@ -579,6 +579,10 @@ final public class Platform {
         return true;
     }
 
+    static boolean signatureForwardsSetParameter() {
+        return true;
+    }
+
     static SSLException wrapInvalidEchDataException(SSLException e) {
         SSLException exception = new InvalidEchDataException(e.getMessage());
         exception.initCause(e);
