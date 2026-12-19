@@ -14,7 +14,14 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "conscrypt"
-if (System.env.ANDROID_HOME && file(System.env.ANDROID_HOME).exists()) {
+
+def localProperties = new Properties()
+def localPropertiesFile = file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def androidSdkDir = System.env.ANDROID_HOME ?: localProperties.getProperty('sdk.dir')
+if (androidSdkDir && file(androidSdkDir).exists()) {
     include ":conscrypt-android"
     include ":conscrypt-android-stub"
     include ":conscrypt-benchmark-android"

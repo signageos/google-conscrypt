@@ -11,6 +11,8 @@
         <ignore path="**/org/conscrypt/ConscryptEngineSocket.java" />
         <!-- We don't provide the trust manager in the Android build -->
         <ignore path="**/org/conscrypt/TrustManagerImpl.java" />
+        <!-- Not used in the Android build -->
+        <ignore path="**/org/conscrypt/ct/CertificateTransparency.java" />
     </issue>
 
     <!-- Android SparseArrays can't be used in common directory. -->

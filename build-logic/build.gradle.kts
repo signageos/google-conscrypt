@@ -14,7 +14,7 @@ repositories {
 // make use of the version catalogue in libs.versions.toml.
 dependencies {
     // AGP
-    implementation("com.android.tools.build:gradle:7.4.2")
+    implementation("com.android.tools.build:gradle:8.13.2")
     implementation("biz.aQute.bnd:biz.aQute.bnd.gradle:6.4.0")
     implementation("com.google.gradle:osdetector-gradle-plugin:1.7.3")
     implementation("net.ltgt.gradle:gradle-errorprone-plugin:4.3.0")

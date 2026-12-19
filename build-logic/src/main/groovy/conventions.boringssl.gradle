@@ -2,9 +2,17 @@ plugins {
     id 'org.ajoberstar.grgit'
 }
 
-def boringHome = (project.findProperty('boringsslHome') ?: System.getenv('BORINGSSL_HOME'))
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def boringHome = (project.findProperty('boringsslHome')
+        ?: System.getenv('BORINGSSL_HOME')
+        ?: localProperties.getProperty('boringssl.dir'))
 if (!boringHome) {
-    throw new GradleException("boringsslHome not set. Provide -PboringsslHome or \$BORINGSSL_HOME.")
+    throw new GradleException("BoringSSL location not set. Provide -PboringsslHome, " +
+            "\$BORINGSSL_HOME or boringssl.dir in local.properties.")
 }
 
 def boringInclude = file("${boringHome}/include").absolutePath
