@@ -262,7 +262,8 @@ final class SSLParametersImpl implements Cloneable {
     }
 
     private static X509TrustManager unwrapTrustManager(X509TrustManager tm) {
-        if (tm instanceof ConscryptEngineSocket.DelegatingTrustManager) {
+        if (Platform.supportsX509ExtendedTrustManager()
+                && tm instanceof ConscryptEngineSocket.DelegatingTrustManager) {
             return ((ConscryptEngineSocket.DelegatingTrustManager) tm).getDelegate();
         }
         return tm;
