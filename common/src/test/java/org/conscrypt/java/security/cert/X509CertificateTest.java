@@ -47,6 +47,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
@@ -835,8 +836,16 @@ public class X509CertificateTest {
         // Although there is a natural order (the order in the certificate), Java's API returns a
         // Collection, so there is no guarantee of the provider using a particular order. Normalize
         // the order before comparing.
-        result.sort(Comparator.comparingInt((Pair<Integer, String> a) -> a.getFirst())
-                            .thenComparing(Pair::getSecond));
+        Collections.sort(result, new Comparator<Pair<Integer, String>>() {
+            @Override
+            public int compare(Pair<Integer, String> a, Pair<Integer, String> b) {
+                int cmp = a.getFirst().compareTo(b.getFirst());
+                if (cmp != 0) {
+                    return cmp;
+                }
+                return a.getSecond().compareTo(b.getSecond());
+            }
+        });
         return result;
     }
 

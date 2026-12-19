@@ -79,8 +79,11 @@ public final class MessageDigestTest {
     private static final Map<String, Map<String, byte[]>> EXPECTATIONS = new HashMap<>();
     private static void putExpectation(String algorithm, String inputName, byte[] expected) {
         algorithm = algorithm.toUpperCase(Locale.ROOT);
-        Map<String, byte[]> expectations =
-                EXPECTATIONS.computeIfAbsent(algorithm, k -> new HashMap<>());
+        Map<String, byte[]> expectations = EXPECTATIONS.get(algorithm);
+        if (expectations == null) {
+            expectations = new HashMap<>();
+            EXPECTATIONS.put(algorithm, expectations);
+        }
         expectations.put(inputName, expected);
     }
     private static Map<String, byte[]> getExpectations(String algorithm) throws Exception {

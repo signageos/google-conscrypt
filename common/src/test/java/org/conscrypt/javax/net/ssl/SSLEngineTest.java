@@ -561,6 +561,7 @@ public class SSLEngineTest {
 
     @Test
     public void test_SSLEngine_getHandshakeSession_duringHandshake_client() throws Exception {
+        TestUtils.assumeExtendedTrustManagerAvailable();
         // We can't reference the actual context we're using, since we need to pass
         // the test trust manager in to construct it, so create reference objects that
         // we can test against.
@@ -647,6 +648,7 @@ public class SSLEngineTest {
 
     @Test
     public void test_SSLEngine_getHandshakeSession_duringHandshake_server() throws Exception {
+        TestUtils.assumeExtendedTrustManagerAvailable();
         // We can't reference the actual context we're using, since we need to pass
         // the test trust manager in to construct it, so create reference objects that
         // we can test against.

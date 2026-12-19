@@ -39,7 +39,6 @@ import java.security.spec.EncodedKeySpec;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
-import java.util.Base64;
 
 import javax.crypto.spec.DESKeySpec;
 
@@ -183,8 +182,8 @@ public class OpenSslCompositeMlDsaKeyFactoryTest {
             String algName = tv.getString("tcid");
             assertThat(algName).startsWith("id-");
             algName = algName.substring(3);
-            byte[] x509Bytes = Base64.getDecoder().decode(tv.getString("pkx509"));
-            byte[] rawBytes = Base64.getDecoder().decode(tv.getString("pk"));
+            byte[] x509Bytes = TestUtils.decodeBase64(tv.getString("pkx509"));
+            byte[] rawBytes = TestUtils.decodeBase64(tv.getString("pk"));
             KeyFactory keyFactory = getInstance(algName);
             OpenSslCompositeMlDsaPublicKey publicKey = new OpenSslCompositeMlDsaPublicKey(
                     rawBytes, CompositeMlDsaAlgorithm.fromName(algName));

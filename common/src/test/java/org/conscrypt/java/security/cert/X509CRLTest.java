@@ -146,7 +146,9 @@ public class X509CRLTest {
 
                         assertTrue(crl.isRevoked(revoked));
                         X509CRLEntry entry = crl.getRevokedCertificate(revoked);
-                        assertEquals(CRLReason.KEY_COMPROMISE, entry.getRevocationReason());
+                        if (TestUtils.isClassAvailable("java.security.cert.CRLReason")) {
+                            assertEquals(CRLReason.KEY_COMPROMISE, entry.getRevocationReason());
+                        }
                         assertTrue(entry.getCriticalExtensionOIDs().isEmpty());
                         assertEquals(Collections.singleton("2.5.29.21"),
                                      entry.getNonCriticalExtensionOIDs());

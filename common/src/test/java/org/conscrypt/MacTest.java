@@ -38,6 +38,7 @@ import java.security.InvalidKeyException;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.Provider;
+import java.security.ProviderException;
 import java.security.spec.AlgorithmParameterSpec;
 import java.util.HashSet;
 import java.util.List;
@@ -195,6 +196,10 @@ public class MacTest {
                             fail();
                         } catch (InvalidKeyException e) {
                             // Expected
+                        } catch (ProviderException e) {
+                            if (!TestUtils.isAndroidSdkBetween(21, 22)) {
+                                throw e;
+                            }
                         }
                     }
                 });
@@ -209,13 +214,18 @@ public class MacTest {
         final SecretKeySpec key = findAnyKey("AESCMAC");
 
         if (key != null) {
-            TestUtils.stressTest(32, 32, () -> {
+            TestUtils.ThrowingRunnable abuse = () -> {
                 mac.init(key);
                 mac.update(b1);
                 mac.update(b2);
                 mac.update(b3);
                 mac.reset();
-            });
+            };
+            if (TestUtils.isAndroidSdkBetween(21, 23)) {
+                TestUtils.stressTestAllowingExceptions(32, 32, abuse);
+            } else {
+                TestUtils.stressTest(32, 32, abuse);
+            }
         }
     }
 

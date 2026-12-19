@@ -797,7 +797,7 @@ public class SignatureTest {
         Signature sig = Signature.getInstance("SHA1withRSA/PSS");
         sig.initVerify(pubKey);
         assertPSSAlgorithmParametersEquals(sha1WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         sig.update(vector2Data);
 
         assertTrue("Signature must verify", sig.verify(sha1WithRsaPssVector2Signature));
@@ -840,7 +840,7 @@ public class SignatureTest {
         Signature sig = Signature.getInstance("SHA224withRSA/PSS");
         sig.initVerify(pubKey);
         assertPSSAlgorithmParametersEquals(sha224WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         sig.update(vector2Data);
 
         assertTrue("Signature must verify", sig.verify(sha224WithRsaPssVector2Signature));
@@ -883,7 +883,7 @@ public class SignatureTest {
         Signature sig = Signature.getInstance("SHA256withRSA/PSS");
         sig.initVerify(pubKey);
         assertPSSAlgorithmParametersEquals(sha256WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         sig.update(vector2Data);
 
         assertTrue("Signature must verify", sig.verify(sha256WithRsaPssVector2Signature));
@@ -926,7 +926,7 @@ public class SignatureTest {
         Signature sig = Signature.getInstance("SHA384withRSA/PSS");
         sig.initVerify(pubKey);
         assertPSSAlgorithmParametersEquals(sha384WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         sig.update(vector2Data);
 
         assertTrue("Signature must verify", sig.verify(sha384WithRsaPssVector2Signature));
@@ -969,7 +969,7 @@ public class SignatureTest {
         Signature sig = Signature.getInstance("SHA512withRSA/PSS");
         sig.initVerify(pubKey);
         assertPSSAlgorithmParametersEquals(sha512WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         sig.update(vector2Data);
 
         assertTrue("Signature must verify", sig.verify(sha512WithRsaPssVector2Signature));
@@ -1306,7 +1306,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha1WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1331,7 +1331,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha1WithRsaPssNoSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         assertArrayEquals("Signature should match expected", signature,
                           sha1WithRsaPssNoSaltVector2Signature);
 
@@ -1359,7 +1359,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha1WithRsaPssMaxSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1385,7 +1385,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha224WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1410,7 +1410,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha224WithRsaPssNoSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         assertArrayEquals("Signature should match expected", signature,
                           sha224WithRsaPssNoSaltVector2Signature);
 
@@ -1438,7 +1438,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha224WithRsaPssMaxSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1464,7 +1464,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha256WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1489,7 +1489,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha256WithRsaPssNoSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         assertArrayEquals("Signature should match expected", signature,
                           sha256WithRsaPssNoSaltVector2Signature);
 
@@ -1517,7 +1517,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha256WithRsaPssMaxSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1543,7 +1543,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha384WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1568,7 +1568,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha384WithRsaPssNoSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         assertArrayEquals("Signature should match expected", signature,
                           sha384WithRsaPssNoSaltVector2Signature);
 
@@ -1596,7 +1596,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha384WithRsaPssMaxSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1622,7 +1622,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha512WithRsaPssVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -1647,7 +1647,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha512WithRsaPssNoSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
         assertArrayEquals("Signature should match expected", signature,
                           sha512WithRsaPssNoSaltVector2Signature);
 
@@ -1675,7 +1675,7 @@ public class SignatureTest {
         byte[] signature = sig.sign();
         assertNotNull("Signature must not be null", signature);
         assertPSSAlgorithmParametersEquals(sha512WithRsaPssMaxSaltVector2SignatureParameterSpec,
-                                           sig.getParameters());
+                                           sig);
 
         RSAPublicKeySpec pubKeySpec =
                 new RSAPublicKeySpec(RSA_2048_MODULUS, RSA_2048_PUBLIC_EXPONENT);
@@ -2196,8 +2196,18 @@ public class SignatureTest {
     }
 
     private static void assertPSSAlgorithmParametersEquals(PSSParameterSpec expectedSpec,
-                                                           AlgorithmParameters actual)
+                                                           Signature sig)
             throws InvalidParameterSpecException {
+        if (TestUtils.isAndroid() && !TestUtils.isAndroidSdkGreater(23)) {
+            try {
+                sig.getParameters();
+                fail("Signature.getParameters() should be unsupported before API 24");
+            } catch (UnsupportedOperationException expected) {
+                // Expected
+            }
+            return;
+        }
+        AlgorithmParameters actual = sig.getParameters();
         assertNotNull(actual);
         assertEqualsIgnoreCase("PSS", actual.getAlgorithm());
         PSSParameterSpec actualSpec = actual.getParameterSpec(PSSParameterSpec.class);

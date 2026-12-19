@@ -89,7 +89,11 @@ public class KeyGeneratorTest {
     private static final Map<String, List<Integer>> KEY_SIZES = new HashMap<>();
     private static void putKeySize(String algorithm, int keySize) {
         algorithm = algorithm.toUpperCase(Locale.ROOT);
-        List<Integer> keySizes = KEY_SIZES.computeIfAbsent(algorithm, k -> new ArrayList<>());
+        List<Integer> keySizes = KEY_SIZES.get(algorithm);
+        if (keySizes == null) {
+            keySizes = new ArrayList<>();
+            KEY_SIZES.put(algorithm, keySizes);
+        }
         keySizes.add(keySize);
     }
     private static List<Integer> getKeySizes(String algorithm) throws Exception {

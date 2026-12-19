@@ -6,7 +6,6 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.function.Predicate;
 
 /**
  * Test support class for filtering collections of {@link Method}.  Each filter is a list of
@@ -46,7 +45,7 @@ public class MethodFilter {
         return newBuilder(name).named(methodNames).expectSize(methodNames.length).build();
     }
 
-    private void addPredicate(Predicate<Method> predicate) {
+    private void addPredicate(MethodPredicate predicate) {
         predicates.add(predicate);
     }
 
@@ -77,7 +76,7 @@ public class MethodFilter {
 
         /* Method must take one or more arguments, i.e. not void. */
         public Builder takesArguments() {
-            filter.addPredicate(new MethodArgLengthPredicate(0).negate());
+            filter.addPredicate(new NotPredicate(new MethodArgLengthPredicate(0)));
             return this;
         }
 
@@ -89,7 +88,7 @@ public class MethodFilter {
 
         /** Method's simple name is NOT in the list of {@code names} provided. */
         public Builder except(String... names) {
-            filter.addPredicate(new MethodNamePredicate(names).negate());
+            filter.addPredicate(new NotPredicate(new MethodNamePredicate(names)));
             return this;
         }
 
@@ -107,8 +106,26 @@ public class MethodFilter {
         }
     }
 
+    private interface MethodPredicate {
+        boolean test(Method method);
+    }
+
+    // Implements Builder.takesArguments() and Builder.except()
+    private static class NotPredicate implements MethodPredicate {
+        private final MethodPredicate predicate;
+
+        NotPredicate(MethodPredicate predicate) {
+            this.predicate = predicate;
+        }
+
+        @Override
+        public boolean test(Method method) {
+            return !predicate.test(method);
+        }
+    }
+
     // Implements Builder.hasPrefix()
-    private static class MethodNamePrefixPredicate implements Predicate<Method> {
+    private static class MethodNamePrefixPredicate implements MethodPredicate {
         private final String prefix;
 
         public MethodNamePrefixPredicate(String prefix) {
@@ -122,7 +139,7 @@ public class MethodFilter {
     }
 
     // Implements Builder.named()
-    private static class MethodNamePredicate implements Predicate<Method> {
+    private static class MethodNamePredicate implements MethodPredicate {
         private final List<String> names;
 
         public MethodNamePredicate(String... names) {
@@ -136,7 +153,7 @@ public class MethodFilter {
     }
 
     // Implements Builder.hasArg()
-    private static class MethodArgPredicate implements Predicate<Method> {
+    private static class MethodArgPredicate implements MethodPredicate {
         private final int position;
         private final List<Class<?>> allowedClasses;
 
@@ -160,7 +177,7 @@ public class MethodFilter {
     }
 
     // Implements Builder.hasArgLength()
-    private static class MethodArgLengthPredicate implements Predicate<Method> {
+    private static class MethodArgLengthPredicate implements MethodPredicate {
         private final int length;
 
         public MethodArgLengthPredicate(int length) {
@@ -169,18 +186,18 @@ public class MethodFilter {
 
         @Override
         public boolean test(Method method) {
-            return method.getParameterCount() == length;
+            return method.getParameterTypes().length == length;
         }
     }
 
     // A Predicate which contains a list of sub-Predicates, all of which must be true
     // for this one to be true.
-    private static class CompoundMethodPredicate implements Predicate<Method> {
-        private final List<Predicate<Method>> predicates = new ArrayList<>();
+    private static class CompoundMethodPredicate implements MethodPredicate {
+        private final List<MethodPredicate> predicates = new ArrayList<>();
 
         @Override
         public boolean test(Method method) {
-            for (Predicate<Method> p : predicates) {
+            for (MethodPredicate p : predicates) {
                 if (!p.test(method)) {
                     return false;
                 }
@@ -188,7 +205,7 @@ public class MethodFilter {
             return true;
         }
 
-        public void add(Predicate<Method> predicate) {
+        public void add(MethodPredicate predicate) {
             predicates.add(predicate);
         }
     }

@@ -235,6 +235,7 @@ public class TrustManagerImplTest {
 
     @Test
     public void testSetNetworkSecurityPolicy() throws Exception {
+        TestUtils.assumeExtendedTrustManagerAvailable();
         KeyStore keystore = TestKeyStore.createKeyStore();
         TrustManagerImpl tm = new TrustManagerImpl(keystore);
 

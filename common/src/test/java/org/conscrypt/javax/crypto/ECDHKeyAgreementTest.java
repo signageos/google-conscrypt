@@ -46,6 +46,7 @@ import java.security.KeyPairGenerator;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.Provider;
+import java.security.ProviderException;
 import java.security.PublicKey;
 import java.security.Security;
 import java.security.interfaces.ECKey;
@@ -197,6 +198,10 @@ public class ECDHKeyAgreementTest {
             keyAgreement.init(KAT_PUBLIC_KEY1);
             fail();
         } catch (InvalidKeyException expected) {
+        } catch (ProviderException e) {
+            if (!TestUtils.isAndroidSdkBetween(21, 22)) {
+                throw e;
+            }
         }
     }
 

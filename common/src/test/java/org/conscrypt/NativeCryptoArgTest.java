@@ -344,13 +344,16 @@ public class NativeCryptoArgTest {
     }
 
     private Class<?> conscryptClass(String className) {
-        return classCache.computeIfAbsent(className, s -> {
+        if (!classCache.containsKey(className)) {
+            Class<?> klass;
             try {
-                return Class.forName(CONSCRYPT_PACKAGE + className);
+                klass = Class.forName(CONSCRYPT_PACKAGE + className);
             } catch (ClassNotFoundException e) {
-                return null;
+                klass = null;
             }
-        });
+            classCache.put(className, klass);
+        }
+        return classCache.get(className);
     }
 
     private Map<String, Method> buildMethodMap() {

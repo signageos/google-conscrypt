@@ -29,6 +29,7 @@ import static org.junit.Assume.assumeTrue;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
+import org.conscrypt.Conscrypt;
 import org.conscrypt.TestUtils;
 import org.conscrypt.java.security.StandardNames;
 import org.conscrypt.java.security.TestKeyStore;
@@ -82,6 +83,7 @@ import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLHandshakeException;
 import javax.net.ssl.SSLParameters;
 import javax.net.ssl.SSLProtocolException;
+import javax.net.ssl.SSLServerSocket;
 import javax.net.ssl.SSLSession;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
@@ -100,7 +102,15 @@ public class SSLSocketTest {
     private static final TestSSLContext testSslContext = TestSSLContext.create();
 
     String getCurveName(SSLSocket socket) throws Exception {
-        Method getGroupNameMethod = socket.getClass().getMethod("getGroupName");
+        Method getGroupNameMethod;
+        try {
+            getGroupNameMethod = socket.getClass().getMethod("getGroupName");
+        } catch (NoSuchMethodException e) {
+            if (Conscrypt.isConscrypt(socket)) {
+                return Conscrypt.getGroupName(socket);
+            }
+            throw e;
+        }
         getGroupNameMethod.setAccessible(true);
         return (String) getGroupNameMethod.invoke(socket);
     }
@@ -509,6 +519,7 @@ public class SSLSocketTest {
 
     @Test
     public void test_SSLSocket_getHandshakeSession_unconnected() throws Exception {
+        TestUtils.assumeMethodAvailable(SSLSocket.class, "getHandshakeSession");
         SSLSocketFactory sf = testSslContext.clientContext.getSocketFactory();
         try (SSLSocket socket = (SSLSocket) sf.createSocket()) {
             SSLSession session = socket.getHandshakeSession();
@@ -620,6 +631,7 @@ public class SSLSocketTest {
 
     @Test
     public void test_SSLSocket_getHandshakeSession_duringHandshake_server() throws Exception {
+        TestUtils.assumeExtendedTrustManagerAvailable();
         // We can't reference the actual context we're using, since we need to pass
         // the test trust manager in to construct it, so create reference objects that
         // we can test against.
@@ -1489,6 +1501,7 @@ public class SSLSocketTest {
     @Test
     public void handshake_setsNamedGroupsBeforeAccept_usesFirstServerNamedGroupThatClientSupports()
             throws Exception {
+        TestUtils.assumeMethodAvailable(SSLServerSocket.class, "getSSLParameters");
         TestSSLContext context = TestSSLContext.create();
         final SSLSocket client = (SSLSocket) context.clientContext.getSocketFactory().createSocket(
                 context.host, context.port);

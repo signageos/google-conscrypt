@@ -181,6 +181,23 @@ public final class TestUtils {
                           isClassAvailable(classname));
     }
 
+    public static boolean isMethodAvailable(Class<?> klass, String name,
+                                            Class<?>... parameterTypes) {
+        try {
+            klass.getMethod(name, parameterTypes);
+            return true;
+        } catch (NoSuchMethodException ignore) {
+            return false;
+        }
+    }
+
+    public static void assumeMethodAvailable(Class<?> klass, String name,
+                                             Class<?>... parameterTypes) {
+        Assume.assumeTrue(
+                "Skipping test: " + klass.getName() + "." + name + "() unavailable",
+                isMethodAvailable(klass, name, parameterTypes));
+    }
+
     public static void assumeSNIHostnameAvailable() {
         assumeClassAvailable("javax.net.ssl.SNIHostName");
     }
@@ -897,6 +914,10 @@ public final class TestUtils {
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("Reflection failure", e);
         }
+    }
+
+    public static boolean isAndroidSdkBetween(int min, int max) {
+        return isAndroidSdkGreater(min - 1) && !isAndroidSdkGreater(max);
     }
 
     public static void assumeXecClassesAvailable() {
