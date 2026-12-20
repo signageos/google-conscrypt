@@ -26,12 +26,12 @@ This runs `org.conscrypt.ConscryptAndroidSuite` on every attached device at once
 15 to 25 minutes, most of it in `AlgorithmParameterGeneratorTestDH` generating 1024-bit DH
 parameters; the emulators take a few minutes.
 
-To run only some test classes:
-
-```bash
-./gradlew :conscrypt-android:connectedDebugAndroidTest \
-    -Pandroid.testInstrumentationRunnerArguments.class=org.conscrypt.javax.net.ssl.SSLSessionTest,org.conscrypt.javax.net.ssl.SSLSocketImplTest
-```
+To run only some test classes, comment out the others in `ConscryptAndroidSuite`'s
+`@Suite.SuiteClasses` list for the run. Don't pass
+`-Pandroid.testInstrumentationRunnerArguments.class=...` instead: it replaces the suite, whose
+`setupStatic()` installs this build as the default provider, so the classes then test the
+platform's built-in Conscrypt (`com.android.org.conscrypt` in stack traces) and many fail on
+older versions. The test runner (androidx.test 1.1.1) has no `tests_regex` filter.
 
 If any test fails, the task ends with `BUILD FAILED`. Compare each device's report with the
 baseline for its API level in [`known-test-failures/`](known-test-failures):
