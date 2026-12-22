@@ -186,6 +186,12 @@ preBuild {
     dependsOn generateProperties
 }
 
+// The main source set includes :conscrypt-constants' generated sources as plain directories,
+// which don't carry the task that writes them.
+tasks.named { it == 'sourceReleaseJar' }.configureEach {
+    dependsOn ':conscrypt-constants:runGen'
+}
+
 dependencies {
     publicApiDocs project(':conscrypt-api-doclet')
     androidTestImplementation project(':conscrypt-testing')
