@@ -217,7 +217,7 @@ dependencies {
 def javadocs = tasks.register("javadocs", Javadoc) {
     dependsOn configurations.publicApiDocs
     source = android.sourceSets.main.java.srcDirs
-    classpath += project.files(android.getBootClasspath().join(File.pathSeparator)) +
+    classpath += project.files(android.getBootClasspath()) +
             project(':conscrypt-android-stub').sourceSets.main.output
     options {
         showFromPublic()
