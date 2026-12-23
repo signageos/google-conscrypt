@@ -126,8 +126,8 @@ configurations {
 }
 
 def minNativeLibPageAlignment = 16384
-def nativeLibAlignmentProblems = { File so ->
-    def buf = java.nio.ByteBuffer.wrap(so.bytes)
+def nativeLibAlignmentProblems = { byte[] so ->
+    def buf = java.nio.ByteBuffer.wrap(so)
     if (buf.getInt(0) != 0x7f454c46) { // "\x7fELF"
         return ["not an ELF file"]
     }
@@ -160,11 +160,15 @@ android.libraryVariants.configureEach { variant ->
             def checked = 0
             def failures = []
             inputs.files.each { aar ->
-                project.zipTree(aar).matching { include 'jni/**/*.so' }.visit { details ->
-                    if (details.directory) return
-                    checked++
-                    nativeLibAlignmentProblems(details.file).each {
-                        failures << "${details.relativePath}: $it"
+                new java.util.zip.ZipFile(aar).withCloseable { zip ->
+                    for (entry in zip.entries()) {
+                        if (entry.directory || !entry.name.startsWith('jni/') || !entry.name.endsWith('.so')) {
+                            continue
+                        }
+                        checked++
+                        nativeLibAlignmentProblems(zip.getInputStream(entry).bytes).each {
+                            failures << "${entry.name}: $it"
+                        }
                     }
                 }
             }
@@ -228,11 +232,11 @@ def javadocs = tasks.register("javadocs", Javadoc) {
     }
     failOnError false
 
+    def stylesheet = file("$rootDir/api-doclet/src/main/resources/styles.css")
+    inputs.file(stylesheet).withPropertyName('stylesheet')
     doLast {
-        copy {
-            from "$rootDir/api-doclet/src/main/resources/styles.css"
-            into "$buildDir/docs/javadoc"
-        }
+        java.nio.file.Files.copy(stylesheet.toPath(), new File(destinationDir, stylesheet.name).toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
     }
 }
 
