@@ -33,8 +33,8 @@ Prerequisites
   `awk`, which Git ships in `C:\Program Files\Git\usr\bin`, on `PATH` only in Git Bash.
   Elsewhere the build fails with `A problem occurred starting process 'command 'awk''`; in
   PowerShell, `$env:PATH = "C:\Program Files\Git\usr\bin;$env:PATH"` first.
-* BoringSSL cloned with Git, at the tag upstream CI uses. The build reads its `HEAD` with Grgit,
-  so a zip download won't do.
+* BoringSSL cloned with Git, at the tag upstream CI uses. The build reads its commit from its
+  `.git` directory, so a zip download won't do.
 
 Setup
 -----
