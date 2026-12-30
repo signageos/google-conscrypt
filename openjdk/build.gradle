@@ -527,6 +527,14 @@ model {
             def classifier = nativeBuild.mavenClassifier()
             def source = binary.sharedLibraryFile
 
+            // BoringSSL reaches the compiler and linker only in their arguments, which Gradle can't
+            // see into, so without these inputs a rebuilt BoringSSL would leave the library stale.
+            binary.tasks.withType(CppCompile) {
+                inputs.dir(boringsslIncludeDir).withPropertyName("boringsslIncludeDir")
+            }
+            binary.tasks.link.inputs.files(binary.linker.args.findAll { it.startsWith(boringsslHome) })
+                    .withPropertyName("boringsslLibs")
+
             // Copies the native library to a resource location that will be included in the jar.
             def copyTask = project.tasks.register("copyNativeLib${classifier}", Copy) {
                 dependsOn binary.tasks.link

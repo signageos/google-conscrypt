@@ -106,6 +106,3 @@ Limits
   Arm with an ARM64 JDK. Running Gradle on an x64 JDK, under emulation, might work; not tried.
 * Gradle predefines `aarch64` platforms for Linux and macOS but not for Windows, so
   `openjdk/build.gradle` declares `windows_aarch64`.
-* Rebuilding BoringSSL doesn't make Gradle relink the DLLs: `openjdk/build.gradle` hands the
-  libraries to the linker as arguments, not as inputs, so the link tasks stay up to date. Run
-  `./gradlew clean` after rebuilding it.
