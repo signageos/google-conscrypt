@@ -92,28 +92,8 @@ ninja
 
 
 ##### Building on Windows
-This assumes that you have Microsoft Visual Studio 2017 installed along
-with both the Windows 8.1 and 10 SDKs and that your machine is capable of
-compiling 64-bit.
-
-Unlike earlier versions, Visual Studio 2017 doesn't appear to set an
-environment variable to simplify building from the command line. The
-instructions below assume the default installation of the community
-edition. To use another edition or a non-standard install path, you'll
-need to modify the paths below as appropriate.
-
-To build in 64-bit mode, set up with this command line:
-
-```bat
-call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat" x86_amd64
-mkdir build64
-cd build64
-cmake -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE ^
-      -DCMAKE_BUILD_TYPE=Release ^
-      -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded ^
-      -GNinja ..
-ninja
-```
+See [openjdk/WINDOWS.md](openjdk/WINDOWS.md), which builds BoringSSL into `build64` for x64 and
+`build.arm` for ARM64. For the Android library, see [android/WINDOWS.md](android/WINDOWS.md).
 
 32-bit mode is no longer supported.
 

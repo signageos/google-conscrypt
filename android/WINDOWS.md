@@ -4,7 +4,8 @@ Building on Windows
 Tried on Windows 11 with Visual Studio 2022 Community 17.14, Git for Windows and JDK 17 and 21:
 `:conscrypt-android:assembleRelease` builds, and the instrumented tests run on Intel emulators
 with the baselines' results, except on API 21 (see below). Upstream CI builds only the OpenJDK
-modules on Windows; it installs the Android SDK only on Linux.
+modules on Windows; it installs the Android SDK only on Linux. For the OpenJDK jars, see
+[openjdk/WINDOWS.md](../openjdk/WINDOWS.md).
 
 Works as is
 -----------
