@@ -221,6 +221,24 @@ jobs:
           ninja crypto ssl
           popd
 
+      - name: Build BoringSSL ARM64 Windows
+        # Runs before the x64 MSVC setup below so none of the x64 environment leaks in, and
+        # sets up its ARM64 one with its own vcvarsall so that none leaks out to Gradle.
+        # MSVC can't assemble BoringSSL's ARM64 assembly; the clang-cl that ships with
+        # Visual Studio can. Gradle still links the JNI library with MSVC.
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do set "VSDIR=%%i"
+          call "%VSDIR%\VC\Auxiliary\Build\vcvarsall.bat" x64_arm64 || exit /b 1
+          set "CLANG_CL=%VCINSTALLDIR%Tools\Llvm\x64\bin\clang-cl.exe"
+          cmake -S "%BORINGSSL_HOME%" -B "%BORINGSSL_HOME%\build.arm" -GNinja ^
+            -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=arm64 ^
+            "-DCMAKE_C_COMPILER=%CLANG_CL%" "-DCMAKE_CXX_COMPILER=%CLANG_CL%" "-DCMAKE_ASM_COMPILER=%CLANG_CL%" ^
+            -DCMAKE_C_FLAGS=--target=arm64-windows -DCMAKE_CXX_FLAGS=--target=arm64-windows -DCMAKE_ASM_FLAGS=--target=arm64-windows ^
+            -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded || exit /b 1
+          ninja -C "%BORINGSSL_HOME%\build.arm" crypto ssl || exit /b 1
+
       - name: Set up MSVC paths on Windows
         if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756  # v1.13.0

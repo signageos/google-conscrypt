@@ -25,6 +25,11 @@ description = 'Conscrypt: OpenJdk'
 // about native builds, more of which will migrate in here over time.
 enum NativeBuildInfo {
     WINDOWS_X86_64("windows", "x86_64"),
+    WINDOWS_AARCH64("windows", "aarch_64") {
+        String libDir() {
+            "build.arm"
+        }
+    },
     LINUX_X86_64("linux", "x86_64"),
     LINUX_AARCH64("linux", "aarch_64") {
         String libDir() {
@@ -392,6 +397,14 @@ def jniIncludeDir() {
 }
 
 model {
+    // Gradle predefines aarch64 platforms for Linux and macOS but not for Windows.
+    platforms {
+        windows_aarch64 {
+            operatingSystem "windows"
+            architecture "aarch64"
+        }
+    }
+
     buildTypes {
         release
     }
